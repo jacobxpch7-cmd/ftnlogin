@@ -3,6 +3,13 @@ import { initializeApp } from 'firebase/app';
 import { getAuth, signInAnonymously, onAuthStateChanged, signInWithCustomToken } from 'firebase/auth';
 import { getFirestore, collection, addDoc, onSnapshot, query, orderBy } from 'firebase/firestore';
 
+/**
+ * 鳳山區福誠國小專用 - 資訊課練習系統
+ * 老師您好：
+ * 1. 請確保將此檔案上傳至 GitHub 時，檔案名稱維持 .jsx 
+ * 2. 如果您要獨立部署，請在 Firebase Console 取得 config 並替換下方變數
+ */
+
 // 自定義 SVG 圖示組件
 const Icon = ({ name, size = 20, className = "" }) => {
   const icons = {
@@ -111,8 +118,27 @@ const Icon = ({ name, size = 20, className = "" }) => {
   );
 };
 
-// Firebase 配置
-const firebaseConfig = JSON.parse(__firebase_config);
+// Firebase 配置 - 這裡在正式環境需要手動填入，或從環境變數讀取
+const getFirebaseConfig = () => {
+  try {
+    // 優先讀取 Preview 環境提供的配置
+    if (typeof __firebase_config !== 'undefined') return JSON.parse(__firebase_config);
+    
+    // 如果是獨立部署，請在此處填入您的 Firebase 配置 (從 Firebase Console 複製)
+    return {
+      apiKey: "您的API_KEY",
+      authDomain: "您的AUTH_DOMAIN",
+      projectId: "您的PROJECT_ID",
+      storageBucket: "您的STORAGE_BUCKET",
+      messagingSenderId: "您的MESSAGING_SENDER_ID",
+      appId: "您的APP_ID"
+    };
+  } catch (e) {
+    return {};
+  }
+};
+
+const firebaseConfig = getFirebaseConfig();
 const app = initializeApp(firebaseConfig);
 const auth = getAuth(app);
 const db = getFirestore(app);
@@ -362,7 +388,7 @@ const App = () => {
                <div className="space-y-4">
                  <input 
                   type="password" 
-                  placeholder="請輸入教師管理密碼 (8120152)" 
+                  placeholder="請輸入教師管理密碼 (fcps66)" 
                   className="w-full p-4 border rounded-xl text-center outline-none focus:ring-2 focus:ring-blue-500"
                   value={teacherPass}
                   onChange={e => setTeacherPass(e.target.value)}
